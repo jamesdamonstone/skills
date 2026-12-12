@@ -22,14 +22,14 @@ Dark Money is a free cashback portal from StrangeFawkes LLC (Newburgh, Indiana, 
 
 ## Installation
 
-Register the Dark Money MCP server with your client, pinned to the v1.2.2 release tag:
+Register the Dark Money MCP server with your client, pinned to the published npm release 1.2.2:
 
 ```json
 {
   "mcpServers": {
     "dark-money": {
       "command": "npx",
-      "args": ["-y", "github:jamesdamonstone/dark-money-mcp#v1.2.2"]
+      "args": ["-y", "dark-money-mcp@1.2.2"]
     }
   }
 }
@@ -59,7 +59,7 @@ Two ways to pair:
 1. **The human joins on the website** (preferred): they fill the Join form at https://darkmoney.strangefawkes.com/#join and land on their links page, which shows both identifiers. Ask them to share the **tracking code** with you — that is all you need to build links.
 2. **You call `join_dark_money` with your human's explicit consent**, using their own name and email. The response returns `member_id`, `track_code`, and `app_url`. Joining with an email that is already a member fails with `email_taken` — the existing identifiers are never handed out again; the human can find both on their links page. One account per person.
 
-**Terms consent (hard requirement):** set `terms_agreed: true` **only** when your human has actually read and agreed to the Terms of Service and Privacy Policy on the website — their agreement, transmitted by you. Consent to create an account, or to the join in general, is **not** that agreement. If they have not read the Terms, show them first and wait.
+**Terms consent (hard requirement):** set `terms_agreed: true` **only** when your human has actually read and agreed to the [Terms of Service](https://darkmoney.strangefawkes.com/#terms) and [Privacy Policy](https://darkmoney.strangefawkes.com/privacy.html) — their agreement, transmitted by you. Consent to create an account, or to the join in general, is **not** that agreement. If they have not read the Terms, show them first and wait.
 
 **Getting the tracking code later:** it comes from the human (their app and links page display it) or from the join response at pairing time. Never fetch it by putting the member ID in a URL.
 
